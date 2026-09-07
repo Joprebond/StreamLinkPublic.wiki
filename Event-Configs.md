@@ -10,11 +10,11 @@ Event Configs for a given provider are grouped by `ProviderEventList` (`provider
 (`providerEvents`).
 
 Each entry in an Event Config's `actions` list is presumed to reference an Action by name/id
-(see [Action Items](action-items.md) for what an Action ultimately runs, and
-[Conditions](conditions.md) for how an Action can be gated).
+(see [Action Items](action-items) for what an Action ultimately runs, and
+[Conditions](conditions) for how an Action can be gated).
 
 The enum referenced by these classes is documented separately on the
-[Event Config Enums](event-config-enums.md) page and linked from the relevant field below.
+[Event Config Enums](event-config-enums) page and linked from the relevant field below.
 
 ## How an Event Config is deserialized
 
@@ -39,7 +39,7 @@ table below.
 
 > Note: an unrecognized `event` value throws an `IllegalArgumentException`. A recognized value
 > with no matching `case` (currently only `user_logout`) instead falls through to `null` — see
-> the caution under [`EventConfigType`](event-config-enums.md#eventconfigtype) on the enums page.
+> the caution under [`EventConfigType`](event-config-enums#eventconfigtype) on the enums page.
 
 ## Common Fields (inherited from `BaseEventConfig`)
 
@@ -48,7 +48,7 @@ addition to whatever fields are listed in its own section.
 
 | Field | JSON Key | Data Type | Description |
 |---|---|---|---|
-| `event` | `event` | [`EventConfigType`](event-config-enums.md#eventconfigtype) | _TODO: description_ |
+| `event` | `event` | [`EventConfigType`](event-config-enums#eventconfigtype) | _TODO: description_ |
 | `actions` | `actions` | List of String | _TODO: description_ |
 
 ---
@@ -259,7 +259,7 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 Unlike the other classes on this page, this one models a StreamLink-native event
 (`user_login`) rather than a Twitch EventSub event — see also the note about
 `STREAM_LINK_USER_LOGOUT` having no corresponding class, on the
-[Event Config Enums](event-config-enums.md#eventconfigtype) page.
+[Event Config Enums](event-config-enums#eventconfigtype) page.
 
 **Sample JSON**
 
