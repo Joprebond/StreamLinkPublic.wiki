@@ -1,0 +1,1 @@
+This page will have information about getting started
