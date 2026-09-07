@@ -8,7 +8,7 @@ seconds." Each concrete class below extends the abstract `com.jopre.streamlink.a
 base class and represents one JSON object in an action's step array.
 
 Enums referenced by these classes are documented separately on the
-[Action Item Enums](Action-Item-Enums.md) page and linked from the relevant field below.
+[Action Item Enums](Action-Item-Enums) page and linked from the relevant field below.
 
 ## How an Action Item is deserialized
 
