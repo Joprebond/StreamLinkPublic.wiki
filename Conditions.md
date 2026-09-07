@@ -3,14 +3,14 @@
 Source package: `com.jopre.streamlink.action.condition`
 
 A **Condition** is a single evaluation check that gates whether an Action (see
-[Action Items](action-items.md)) is allowed to run — for example "does this variable equal a
+[Action Items](action-items)) is allowed to run — for example "does this variable equal a
 given string" or "is the chatter subscribed." Each concrete class below extends the
 `com.jopre.streamlink.action.condition.Condition` base class and represents one JSON object.
 Multiple conditions can be grouped together with `ConditionList` (`conditions` + an
 `orConditions` flag selecting AND vs. OR evaluation across the group).
 
 Enums referenced by these classes are documented separately on the
-[Condition Enums](condition-enums.md) page and linked from the relevant field below.
+[Condition Enums](condition-enums) page and linked from the relevant field below.
 
 ## How a Condition is deserialized
 
@@ -28,7 +28,7 @@ table below.
 | `boolean-condition` | [`BooleanCompareCondition`](#booleancomparecondition) |
 
 > Note: there is no fallback class here — see the caution under
-> [`ConditionType`](condition-enums.md#conditiontype) on the enums page.
+> [`ConditionType`](condition-enums#conditiontype) on the enums page.
 
 ## Common Fields (inherited from `Condition`)
 
@@ -37,7 +37,7 @@ whatever fields are listed in its own section.
 
 | Field | JSON Key | Data Type | Description |
 |---|---|---|---|
-| `type` | `type` | [`ConditionType`](condition-enums.md#conditiontype) | _TODO: description_ |
+| `type` | `type` | [`ConditionType`](condition-enums#conditiontype) | _TODO: description_ |
 | `variableName` | `variableName` | String | _TODO: description_ |
 
 ---
@@ -49,7 +49,7 @@ _TODO: description_
 | Field | JSON Key | Data Type | Description |
 |---|---|---|---|
 | `variableValue` | `variableValue` | String | _TODO: description_ |
-| `condMethod` | `condMethod` | [`ConditionCompareMethod`](condition-enums.md#conditioncomparemethod) | _TODO: description_ |
+| `condMethod` | `condMethod` | [`ConditionCompareMethod`](condition-enums#conditioncomparemethod) | _TODO: description_ |
 
 **Sample JSON**
 
