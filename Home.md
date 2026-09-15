@@ -2,17 +2,22 @@ Welcome to the StreamLinkPublic wiki!
 
 [[Getting Started|Getting-Started]]
 
-## Core Pages
+## Major Topics
 
 [[Event Configs|Event-Configs]]
-[[Provider Variable Mapping|Provider-Variable-Mapping]]
+
+### Providers
+
+- [Twitch](Provider-Variable-Mapping#provider-twitch)
+- [Stream Link](Provider-Variable-Mapping#provider-stream_link)
+
 [[Conditions|Conditions]]
 [[Action Items|Action-Items]]
 [[Variables|Variables]]
 
 ## Types
 
-Enum reference pages, each a companion to one of the core pages above.
+Enum reference pages, each a companion to one of the major topics above.
 
 [[Event Config Enums|Event-Config-Enums]]
 [[Condition Enums|Condition-Enums]]
