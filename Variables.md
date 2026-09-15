@@ -10,8 +10,8 @@ value is ultimately backed by an instance of `com.jopre.streamlink.variable.Vari
 
 This page documents the `variable` package itself. See also:
 
-- [Twitch Variable Mapping](Twitch-Variable-Mapping) — how `ProviderVariable` bindings turn a
-  Twitch EventSub payload into `Variable` instances.
+- [Provider Variable Mapping](Twitch-Variable-Mapping) — how `ProviderVariable` bindings turn a
+  provider's raw event payload into `Variable` instances, per provider (`TWITCH`, `STREAM_LINK`).
 - [Action Items](Action-Items) — several items ([`VariableStorageActionItem`](Action-Items#variablestorageactionitem),
   [`VariableMathActionItem`](Action-Items#variablemathactionitem),
   [`VariableValueActionItem`](Action-Items#variablevalueactionitem),

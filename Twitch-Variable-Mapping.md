@@ -15,11 +15,13 @@ If a `ProviderVariable` is constructed without an explicit `VariableDataType`, i
 [Variables](Variables) for how these bindings become runtime `Variable` instances (scope
 `PROVIDER`).
 
-`ProviderName` currently defines four constants — `TWITCH`, `STREAM_LABS`, `STREAM_ELEMENTS`,
-`STREAM_LINK` — but only two have a variable-map implementation in the current source:
-[`TWITCH`](#provider-twitch) and [`STREAM_LINK`](#provider-stream_link) (the latter for
-StreamLink's own native events, not a third-party provider). See
-[Other / Unimplemented Providers](#other--unimplemented-providers) below for the remaining two.
+Each provider section below is broken into two parts: **Events Supported by StreamLink** (which
+`EventConfigType` values this provider currently drives) and **The Variable Map** (what gets
+bound to StreamLink variables for each of those events).
+
+> `ProviderName` also defines `STREAM_LABS` and `STREAM_ELEMENTS`, but neither is implemented in
+> the current source — `ClientSideEventHandler`'s handling for both is an empty stub. They're
+> left out of this page until support actually lands.
 
 ---
 
@@ -27,29 +29,49 @@ StreamLink's own native events, not a third-party provider). See
 
 Source: `com.jopre.streamlink.provider.variables.TwitchVariableMap`
 
+### Events Supported by StreamLink
+
+Every `EventConfigType` below is a Twitch EventSub-backed event — see
+[Event Configs](Event-Configs) for the full deserialization details of each class.
+
+| Event Config Class | `event` JSON Value | `EventConfigType` |
+|---|---|---|
+| [`ChannelPointRedeemConfig`](Event-Configs#channelpointredeemconfig) | `channel_point_claim` | `CHANNEL_POINT_CLAIM` |
+| [`ChannelFollowEventConfig`](Event-Configs#channelfolloweventconfig) | `channel_follow` | `CHANNEL_FOLLOW` |
+| [`ChannelRaidEventConfig`](Event-Configs#channelraideventconfig) | `channel_raid` | `CHANNEL_RAID` |
+| [`ChannelSubscribeEventConfig`](Event-Configs#channelsubscribeeventconfig) | `channel_subscription` | `CHANNEL_SUBSCRIBE` |
+| [`ChannelChatConfig`](Event-Configs#channelchatconfig) | `channel_chat` | `CHANNEL_CHAT` |
+| [`ChannelBitsConfig`](Event-Configs#channelbitsconfig) | `channel_bits` | `CHANNEL_BITS` |
+| [`ChannelHypeTrainBeginConfig`](Event-Configs#channelhypetrainbeginconfig) | `hype_train_start` | `CHANNEL_HYPE_START` |
+| [`ChannelHypeTrainProgressConfig`](Event-Configs#channelhypetrainprogressconfig) | `hype_train_progress` | `CHANNEL_HYPE_PROGRESS` |
+| [`ChannelHypeTrainEndConfig`](Event-Configs#channelhypetrainendconfig) | `hype_train_end` | `CHANNEL_HYPE_END` |
+| [`ChannelGiftSubConfig`](Event-Configs#channelgiftsubconfig) | `channel_subscription_gift` | `CHANNEL_SUBSCRIPTION_GIFT` |
+
+### The Variable Map
+
 `twitchVariableMap` (a `Map<EventConfigType, List<ProviderVariable>>`) assembles the final
-variable list for each Twitch EventSub event type by concatenating the shared lists below
-(`METADATA_LIST` + `SUBSCRIPTION_LIST` + `BASE_EVENT_LIST`) with that event's specific list.
+variable list for each event above by concatenating the shared lists below (`METADATA_LIST` +
+`SUBSCRIPTION_LIST` + `BASE_EVENT_LIST`) with that event's specific list.
 
-### Shared Variables
+#### Shared Variables
 
-These variables are included for **every** Twitch event type handled by `twitchVariableMap`.
+These variables are included for **every** event listed above.
 
-#### METADATA_LIST
+##### METADATA_LIST
 
 | Twitch Variable | StreamLink Variable | Data Type |
 |---|---|---|
 | `metadata.message_id` | `metadata.message-id` | STRING |
 | `metadata.subscription_type` | `metadata.subscription-type` | STRING |
 
-#### SUBSCRIPTION_LIST
+##### SUBSCRIPTION_LIST
 
 | Twitch Variable | StreamLink Variable | Data Type |
 |---|---|---|
 | `subscription.type` | `subscription.type` | STRING |
 | `subscription.transport.session_id` | `subscription.session-id` | STRING |
 
-#### BASE_EVENT_LIST
+##### BASE_EVENT_LIST
 
 | Twitch Variable | StreamLink Variable | Data Type |
 |---|---|---|
@@ -59,13 +81,13 @@ These variables are included for **every** Twitch event type handled by `twitchV
 | `event.user_login` | `event.user-login` | STRING |
 | `event.user_name` | `event.user-name` | STRING |
 
-### Per-Event Variables
+#### Per-Event Variables
 
 Each section below lists the event-specific variables from `TwitchVariableMap`. The full
 variable set delivered to a handler for that event is the shared lists above **plus** the
 table shown here.
 
-#### Channel Point Redemption — `EventConfigType.CHANNEL_POINT_CLAIM` (`channel_point_claim`)
+##### Channel Point Redemption — `EventConfigType.CHANNEL_POINT_CLAIM` (`channel_point_claim`)
 
 List: `CHANNEL_POINT_CLAIM_LIST`
 
@@ -75,7 +97,7 @@ List: `CHANNEL_POINT_CLAIM_LIST`
 | `event.reward.title` | `pointredeem.reward-title` | STRING |
 | `event.reward.cost` | `pointredeem.message-type` | STRING |
 
-#### Channel Follow — `EventConfigType.CHANNEL_FOLLOW` (`channel_follow`)
+##### Channel Follow — `EventConfigType.CHANNEL_FOLLOW` (`channel_follow`)
 
 List: `CHANNEL_FOLLOW_LIST`
 
@@ -83,7 +105,7 @@ List: `CHANNEL_FOLLOW_LIST`
 |---|---|---|
 | `event.reward.id` | `pointredeem.reward-id` | STRING |
 
-#### Channel Raid — `EventConfigType.CHANNEL_RAID` (`channel_raid`)
+##### Channel Raid — `EventConfigType.CHANNEL_RAID` (`channel_raid`)
 
 List: `CHANNEL_RAID_LIST`
 
@@ -97,7 +119,7 @@ List: `CHANNEL_RAID_LIST`
 | `event.from_broadcaster_user_name` | `raid.to-user-name` | STRING |
 | `event.viewers` | `raid.viewers` | STRING |
 
-#### Channel Subscribe — `EventConfigType.CHANNEL_SUBSCRIBE` (`channel_subscription`)
+##### Channel Subscribe — `EventConfigType.CHANNEL_SUBSCRIBE` (`channel_subscription`)
 
 List: `CHANNEL_SUBSCRIBE_LIST`
 
@@ -109,7 +131,7 @@ List: `CHANNEL_SUBSCRIBE_LIST`
 | `event.user_name` | `subscribe.user_name` | STRING |
 | `event.tier` | `subscribe.tier` | STRING |
 
-#### Channel Chat — `EventConfigType.CHANNEL_CHAT` (`channel_chat`)
+##### Channel Chat — `EventConfigType.CHANNEL_CHAT` (`channel_chat`)
 
 List: `CHANNEL_CHAT_LIST`
 
@@ -120,7 +142,7 @@ List: `CHANNEL_CHAT_LIST`
 | `event.message_id` | `event.message-id` | STRING |
 | `event.message.text` | `event.message` | STRING |
 
-#### Channel Bits (Cheer) — `EventConfigType.CHANNEL_BITS` (`channel_bits`)
+##### Channel Bits (Cheer) — `EventConfigType.CHANNEL_BITS` (`channel_bits`)
 
 List: `CHANNEL_BITS_LIST`
 
@@ -130,7 +152,7 @@ List: `CHANNEL_BITS_LIST`
 | `event.message` | `event.message` | STRING |
 | `event.bits` | `event.bits` | INTEGER |
 
-#### Hype Train Begin — `EventConfigType.CHANNEL_HYPE_START` (`hype_train_start`)
+##### Hype Train Begin — `EventConfigType.CHANNEL_HYPE_START` (`hype_train_start`)
 
 List: `CHANNEL_HYPE_TRAIN_START`
 
@@ -144,7 +166,7 @@ List: `CHANNEL_HYPE_TRAIN_START`
 | `event.started_at` | `event.hype-train-started-at` | STRING |
 | `event.expires_at` | `event.hype-train-expires-at` | STRING |
 
-#### Hype Train Progress — `EventConfigType.CHANNEL_HYPE_PROGRESS` (`hype_train_progress`)
+##### Hype Train Progress — `EventConfigType.CHANNEL_HYPE_PROGRESS` (`hype_train_progress`)
 
 List: `CHANNEL_HYPE_TRAIN_PROGRESS`
 
@@ -158,7 +180,7 @@ List: `CHANNEL_HYPE_TRAIN_PROGRESS`
 | `event.started_at` | `event.hype-train-started-at` | STRING |
 | `event.expires_at` | `event.hype-train-expires-at` | STRING |
 
-#### Hype Train End — `EventConfigType.CHANNEL_HYPE_END` (`hype_train_end`)
+##### Hype Train End — `EventConfigType.CHANNEL_HYPE_END` (`hype_train_end`)
 
 List: `CHANNEL_HYPE_TRAIN_END`
 
@@ -172,7 +194,7 @@ List: `CHANNEL_HYPE_TRAIN_END`
 | `event.started_at` | `event.hype-train-started-at` | STRING |
 | `event.cooldown_ends_at` | `event.hype-train-cooldown-ends-at` | STRING |
 
-#### Channel Subscription Gift — `EventConfigType.CHANNEL_SUBSCRIPTION_GIFT` (`channel_subscription_gift`)
+##### Channel Subscription Gift — `EventConfigType.CHANNEL_SUBSCRIPTION_GIFT` (`channel_subscription_gift`)
 
 List: `CHANNEL_SUBSCRIPTION_GIFT`
 
@@ -183,7 +205,7 @@ List: `CHANNEL_SUBSCRIPTION_GIFT`
 | `event.cumulative_total` | `event.cumulative-total-subscriptions` | STRING |
 | `event.is_anonymous` | `is_anonymous` | STRING |
 
-### `TWITCH` Event → Variable List Summary
+#### Variable List Summary
 
 | Event (`EventConfigType`) | Config Key | Shared Lists | Event-Specific List |
 |---|---|---|---|
@@ -198,11 +220,7 @@ List: `CHANNEL_SUBSCRIPTION_GIFT`
 | CHANNEL_HYPE_END | `hype_train_end` | METADATA, SUBSCRIPTION, BASE_EVENT | CHANNEL_HYPE_TRAIN_END |
 | CHANNEL_SUBSCRIPTION_GIFT | `channel_subscription_gift` | METADATA, SUBSCRIPTION, BASE_EVENT | CHANNEL_SUBSCRIPTION_GIFT |
 
-> Note: `STREAM_LINK_USER_LOGIN` and `STREAM_LINK_USER_LOGOUT` are **not** Twitch EventSub events
-> and have no entry in `twitchVariableMap` — see [Provider: `STREAM_LINK`](#provider-stream_link)
-> below for their variable list.
-
-### `TWITCH` Notes / Known Oddities
+#### Notes / Known Oddities
 
 These are called out as-is from the current source, in case they are unintentional and worth
 a follow-up fix rather than being treated as authoritative behavior:
@@ -225,13 +243,28 @@ a follow-up fix rather than being treated as authoritative behavior:
 Source: `com.jopre.streamlink.provider.variables.StreamLinkCustomEventMap`
 
 Unlike `TWITCH`, this provider isn't a third-party stream service — it's StreamLink's own
-native event source (see [`StreamLinkUserAction`](Event-Configs#streamlinkuseraction) on the
-Event Configs page). Its `streamLinkVariableMap` (also a `Map<EventConfigType,
-List<ProviderVariable>>`) is the variable-list lookup for the two StreamLink-native events —
-there are no shared lists here (no METADATA/SUBSCRIPTION/BASE_EVENT prefix like `TWITCH` has),
-just the one list below reused for both events.
+native event source.
 
-### USER_LOGIN_LOGUT_LIST
+### Events Supported by StreamLink
+
+| Event Config Class | `event` JSON Value | `EventConfigType` |
+|---|---|---|
+| [`StreamLinkUserAction`](Event-Configs#streamlinkuseraction) | `user_login` | `STREAM_LINK_USER_LOGIN` |
+| _none_ | `user_logout` | `STREAM_LINK_USER_LOGOUT` |
+
+> `STREAM_LINK_USER_LOGOUT` is a recognized `EventConfigType` but has no Event Config class wired
+> up in `EventConfigDeserializer` — see the note on
+> [Event Config Enums → `EventConfigType`](Event-Config-Enums#eventconfigtype). It still has a
+> variable list below, independent of that gap.
+
+### The Variable Map
+
+`streamLinkVariableMap` (also a `Map<EventConfigType, List<ProviderVariable>>`) is the
+variable-list lookup for the two events above — there are no shared lists here (no
+METADATA/SUBSCRIPTION/BASE_EVENT prefix like `TWITCH` has), just the one list below reused for
+both events.
+
+#### USER_LOGIN_LOGUT_LIST
 
 Used for both `EventConfigType.STREAM_LINK_USER_LOGIN` (`user_login`) and
 `EventConfigType.STREAM_LINK_USER_LOGOUT` (`user_logout`) — both map to the same variable list.
@@ -247,19 +280,9 @@ Used for both `EventConfigType.STREAM_LINK_USER_LOGIN` (`user_login`) and
 > `com.jopre.streamlink.event.types` / `StreamLinkUserAction`), rather than an intentional
 > naming distinction.
 
-### `STREAM_LINK` Event → Variable List Summary
+#### Variable List Summary
 
 | Event (`EventConfigType`) | Config Key | List |
 |---|---|---|
 | STREAM_LINK_USER_LOGIN | `user_login` | `USER_LOGIN_LOGUT_LIST` |
 | STREAM_LINK_USER_LOGOUT | `user_logout` | `USER_LOGIN_LOGUT_LIST` |
-
----
-
-## Other / Unimplemented Providers
-
-`ProviderName` also defines `STREAM_LABS` and `STREAM_ELEMENTS`, but neither has a
-`...VariableMap` interface in `com.jopre.streamlink.provider.variables` yet. In
-`ClientSideEventHandler`, the `switch` branch for each of these is currently an empty stub
-(`// Handle Stream Labs Later` / `// Handle Stream Elements Later`) — no events are mapped and no
-variables are bound for either provider today. Nothing to document here until that lands.

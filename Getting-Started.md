@@ -14,9 +14,9 @@ StreamLink.
    (channel follow, raid, subscription, chat, bits, hype train, channel point redemptions,
    StreamLink-native login/logout, ...) and how each one's JSON maps to `actions` by name.
    Companion reference: **[Event Config Enums](Event-Config-Enums)** (`EventConfigType`).
-2. **[Twitch Variable Mapping](Twitch-Variable-Mapping)** — for each event type, which fields
-   get pulled out of the raw Twitch payload and what StreamLink variable name/type they land in.
-   Also covers the StreamLink-native login/logout variable list.
+2. **[Provider Variable Mapping](Twitch-Variable-Mapping)** — organized by provider
+   (`TWITCH`, `STREAM_LINK`), each with the events it supports and, for each event, which fields
+   get pulled out of the raw payload and what StreamLink variable name/type they land in.
 3. **[Conditions](Conditions)** — optional gates on whether an Action is allowed to run (string
    compare, numeric range/equality, chat username, subscriber check, boolean check, variable
    existence), plus `ConditionList` for combining multiple conditions with AND/OR. Companion
@@ -37,7 +37,7 @@ StreamLink.
 If you're writing your first Event → Condition → Action chain:
 
 1. Pick the event you want to react to on [Event Configs](Event-Configs), and check
-   [Twitch Variable Mapping](Twitch-Variable-Mapping) for what variables it gives you to work
+   [Provider Variable Mapping](Twitch-Variable-Mapping) for what variables it gives you to work
    with (e.g. `event.user-name`).
 2. If the action should only fire sometimes, add a [Condition](Conditions) (or a
    `ConditionList` of several) that checks one of those variables.
