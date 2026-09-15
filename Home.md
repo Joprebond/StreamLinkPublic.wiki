@@ -8,8 +8,10 @@ Welcome to the StreamLinkPublic wiki!
 
 ### Providers
 
-- [Twitch](Provider-Variable-Mapping#provider-twitch)
-- [Stream Link](Provider-Variable-Mapping#provider-stream_link)
+See [Provider Variable Mapping](Provider-Variable-Mapping) for the provider-based concept.
+
+- [Twitch](Provider-Twitch)
+- [Stream Link](Provider-Stream-Link)
 
 [[Conditions|Conditions]]
 [[Action Items|Action-Items]]
