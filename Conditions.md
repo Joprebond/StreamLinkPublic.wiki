@@ -26,6 +26,7 @@ table below.
 | `chat-user-name` | [`UserNameCondition`](#usernamecondition) |
 | `user-subscribe` | [`UserSubscribeCondition`](#usersubscribecondition) |
 | `boolean-condition` | [`BooleanCompareCondition`](#booleancomparecondition) |
+| `variable-exists` | [`VariableExistsCondition`](#variableexistscondition) |
 
 > Note: there is no fallback class here — see the caution under
 > [`ConditionType`](condition-enums#conditiontype) on the enums page.
@@ -39,6 +40,37 @@ whatever fields are listed in its own section.
 |---|---|---|---|
 | `type` | `type` | [`ConditionType`](condition-enums#conditiontype) | _TODO: description_ |
 | `variableName` | `variableName` | String | _TODO: description_ |
+
+## Supporting Type — `ConditionList`
+
+Not itself a Condition, but the grouping type used wherever a set of Conditions is attached to an
+Action (e.g. `Action.conditionList`). Lives in the same package,
+`com.jopre.streamlink.action.condition`.
+
+| Field | JSON Key | Data Type | Description |
+|---|---|---|---|
+| `conditions` | `conditions` | List of [`Condition`](#how-a-condition-is-deserialized) | _TODO: description_ |
+| `orConditions` | `orConditions` | Boolean | _TODO: description_ (selects OR evaluation across `conditions` when `true`; AND when `false`/omitted) |
+
+**Sample JSON**
+
+```json
+{
+  "orConditions": false,
+  "conditions": [
+    {
+      "type": "chat-user-name",
+      "variableName": "event.user-name",
+      "userName": "shadowfax"
+    },
+    {
+      "type": "variable-exists",
+      "variableName": "stream.last-raider",
+      "checkDoesNotExist": false
+    }
+  ]
+}
+```
 
 ---
 
@@ -197,5 +229,25 @@ _TODO: description_
   "type": "boolean-condition",
   "variableName": "stream.hype-train-active",
   "booleanVal": true
+}
+```
+
+---
+
+## `VariableExistsCondition`
+
+_TODO: description_ — new since the last wiki pass; not yet present in the deployed docs.
+
+| Field | JSON Key | Data Type | Description |
+|---|---|---|---|
+| `checkDoesNotExist` | `checkDoesNotExist` | Boolean | _TODO: description_ (inverts the check to pass when the variable does *not* exist, based on the field name) |
+
+**Sample JSON**
+
+```json
+{
+  "type": "variable-exists",
+  "variableName": "stream.last-raider",
+  "checkDoesNotExist": false
 }
 ```

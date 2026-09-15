@@ -16,7 +16,9 @@ If a `ProviderVariable` is constructed without an explicit `VariableDataType`, i
 variable list for each event type by concatenating the shared lists below (`METADATA_LIST` +
 `SUBSCRIPTION_LIST` + `BASE_EVENT_LIST`) with that event's specific list. Two `EventConfigType`
 values — `STREAM_LINK_USER_LOGIN` and `STREAM_LINK_USER_LOGOUT` — are StreamLink-native events
-(not Twitch EventSub events) and have no entry in `twitchVariableMap`.
+(not Twitch EventSub events) and have no entry in `twitchVariableMap`. **Update:** these two
+events are no longer undocumented — they now get their own variable list from
+`StreamLinkCustomEventMap`, described below.
 
 ## Shared Variables
 
@@ -170,6 +172,33 @@ List: `CHANNEL_SUBSCRIPTION_GIFT`
 | `event.cumulative_total` | `event.cumulative-total-subscriptions` | STRING |
 | `event.is_anonymous` | `is_anonymous` | STRING |
 
+## StreamLink-Native Event Variables (new)
+
+Source: `com.jopre.streamlink.provider.variables.StreamLinkCustomEventMap`
+
+Unlike `TwitchVariableMap`, this interface supplies the variable list for the two
+StreamLink-native events (`STREAM_LINK_USER_LOGIN` / `STREAM_LINK_USER_LOGOUT`) that are **not**
+Twitch EventSub events and therefore have no entry in `twitchVariableMap`. Its
+`streamLinkVariableMap` (also a `Map<EventConfigType, List<ProviderVariable>>`) is the
+equivalent lookup for those two events — there are no shared lists (no METADATA/SUBSCRIPTION/
+BASE_EVENT prefix) here, just the one list below reused for both events.
+
+### USER_LOGIN_LOGUT_LIST
+
+Used for both `EventConfigType.STREAM_LINK_USER_LOGIN` (`user_login`) and
+`EventConfigType.STREAM_LINK_USER_LOGOUT` (`user_logout`) — both map to the same variable list.
+
+| Twitch/Provider Variable | StreamLink Variable | Data Type |
+|---|---|---|
+| `Stream-link-event-player` | `stream-link-event-player` | STRING |
+| `stream-link-event-event-date` | `stream-link-event-event-date` | STRING |
+
+> Note: `Stream-link-event-player`'s provider path is capitalized inconsistently with
+> `stream-link-event-event-date` right below it — looks like a possible typo worth confirming
+> against the actual native event payload the two events are sourced from (see
+> `com.jopre.streamlink.event.types` / `StreamLinkUserAction`), rather than an intentional
+> naming distinction.
+
 ## Event → Variable List Summary
 
 | Event (`EventConfigType`) | Config Key | Shared Lists | Event-Specific List |
@@ -184,8 +213,8 @@ List: `CHANNEL_SUBSCRIPTION_GIFT`
 | CHANNEL_HYPE_PROGRESS | `hype_train_progress` | METADATA, SUBSCRIPTION, BASE_EVENT | CHANNEL_HYPE_TRAIN_PROGRESS |
 | CHANNEL_HYPE_END | `hype_train_end` | METADATA, SUBSCRIPTION, BASE_EVENT | CHANNEL_HYPE_TRAIN_END |
 | CHANNEL_SUBSCRIPTION_GIFT | `channel_subscription_gift` | METADATA, SUBSCRIPTION, BASE_EVENT | CHANNEL_SUBSCRIPTION_GIFT |
-| STREAM_LINK_USER_LOGIN | `user_login` | — | not present in `twitchVariableMap` (StreamLink-native event) |
-| STREAM_LINK_USER_LOGOUT | `user_logout` | — | not present in `twitchVariableMap` (StreamLink-native event) |
+| STREAM_LINK_USER_LOGIN | `user_login` | — | not present in `twitchVariableMap`; see [`USER_LOGIN_LOGUT_LIST`](#user_login_logut_list) in `StreamLinkCustomEventMap` |
+| STREAM_LINK_USER_LOGOUT | `user_logout` | — | not present in `twitchVariableMap`; see [`USER_LOGIN_LOGUT_LIST`](#user_login_logut_list) in `StreamLinkCustomEventMap` |
 
 ## Notes / Known Oddities
 

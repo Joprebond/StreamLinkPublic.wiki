@@ -31,6 +31,7 @@ Action Item — see [Action Items → Common Fields](action-items.md#common-fiel
 | `VARIABLE_MATH` | `variable-math` | `VariableMathActionItem` | _TODO: description_ |
 | `DUMMY` | `dummy` | `DummyActionItem` | _TODO: description_ |
 | `VARIABLE_PERSISTENCE` | `variable-persistence` | `VariablePersistenceActionItem` | _TODO: description_ |
+| `VARIABLE_VALUE` | `variable-value` | `VariableValueActionItem` | _TODO: description_ |
 
 > Note: `ActionItemDeserializer` also falls back to `DummyActionItem` for any `itemType` value
 > that doesn't match one of the constants above (including a missing/unrecognized value), not
@@ -70,7 +71,12 @@ Package: `com.jopre.streamlink.action.type` · Used by: [`VariableMathActionItem
 
 ## `VariableDataType`
 
-Package: `com.jopre.streamlink.variable` · Used by: [`VariableMathActionItem`](action-items.md#variablemathactionitem) (`outputType`), [`VariableStorageActionItem`](action-items.md#variablestorageactionitem) (`dataType`)
+Package: `com.jopre.streamlink.variable` · Used by: [`VariableStorageActionItem`](action-items.md#variablestorageactionitem) (`dataType`)
+
+> **Updated:** previously also used by `VariableMathActionItem`'s `outputType` field — that field
+> has since been removed from the class (see the note on
+> [`VariableMathActionItem`](action-items.md#variablemathactionitem)), so `VariableStorageActionItem`
+> is now the only remaining user of this enum among the Action Items.
 
 | Constant | JSON Value | Description |
 |---|---|---|

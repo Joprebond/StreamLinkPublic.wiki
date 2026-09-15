@@ -32,6 +32,7 @@ table below. If `itemType` is missing or doesn't match a known value, it falls b
 | `variable-math` | [`VariableMathActionItem`](#variablemathactionitem) |
 | `variable-persistence` | [`VariablePersistenceActionItem`](#variablepersistenceactionitem) |
 | `variable-storage` | [`VariableStorageActionItem`](#variablestorageactionitem) |
+| `variable-value` | [`VariableValueActionItem`](#variablevalueactionitem) |
 
 ## Common Fields (inherited from `ActionItem`)
 
@@ -338,8 +339,11 @@ _TODO: description_
 | `inputVariableName` | `inputVariableName` | String | _TODO: description_ |
 | `outputVarName` | `outputVarName` | String | _TODO: description_ |
 | `inputOperand` | `inputOperand` | String | _TODO: description_ |
-| `outputType` | `outputType` | [`VariableDataType`](action-item-enums.md#variabledatatype) | _TODO: description_ |
 | `operation` | `operation` | [`VariableMathOperation`](action-item-enums.md#variablemathoperation) | _TODO: description_ |
+
+> **Updated:** the `outputType` field (`VariableDataType`) documented here previously has been
+> removed from `VariableMathActionItem` in the current source — it no longer has a field by that
+> name. The sample JSON below has been updated to match.
 
 **Sample JSON**
 
@@ -350,7 +354,6 @@ _TODO: description_
   "inputVariableName": "stream.follower-count",
   "outputVarName": "stream.follower-count",
   "inputOperand": "1",
-  "outputType": "integer",
   "operation": "ADDITION"
 }
 ```
@@ -400,5 +403,27 @@ _TODO: description_
   "variableScope": "global",
   "dataType": "string",
   "deleteValue": false
+}
+```
+
+---
+
+## `VariableValueActionItem`
+
+_TODO: description_ — new since the last wiki pass; not yet present in the deployed docs.
+
+| Field | JSON Key | Data Type | Description |
+|---|---|---|---|
+| `variableName` | `variableName` | String | _TODO: description_ |
+| `variableValue` | `variableValue` | String | _TODO: description_ |
+
+**Sample JSON**
+
+```json
+{
+  "itemType": "variable-value",
+  "target": "none",
+  "variableName": "stream.last-raider",
+  "variableValue": "{{event.user-name}}"
 }
 ```

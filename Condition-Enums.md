@@ -23,6 +23,7 @@ Condition — see [Conditions → Common Fields](conditions.md#common-fields-inh
 | `CHAT_USER_NAME` | `chat-user-name` | `UserNameCondition` | _TODO: description_ |
 | `USER_SUBSCRIBE` | `user-subscribe` | `UserSubscribeCondition` | _TODO: description_ |
 | `BOOLEAN_CONDITION` | `boolean-condition` | `BooleanCompareCondition` | _TODO: description_ |
+| `VARIABLE_EXISTS` | `variable-exists` | `VariableExistsCondition` | _TODO: description_ |
 
 > Note: unlike `ActionItemDeserializer` (see [Action Items](action-items.md)), `ConditionItemDeserializer`
 > has **no fallback/dummy case**. If `type` is missing or doesn't match one of the values above,
