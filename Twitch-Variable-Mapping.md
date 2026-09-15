@@ -1,44 +1,55 @@
 # Twitch Variable Mapping
 
-Source: `com.jopre.streamlink.provider.variables.TwitchVariableMap`
+Variable mapping is a **provider-based** attribute — each stream provider StreamLink knows about
+(`com.jopre.streamlink.provider.ProviderName`) has its own interface in
+`com.jopre.streamlink.provider.variables` that defines the `ProviderVariable` bindings used to
+copy fields out of that provider's raw event payload and into StreamLink variables. Each
+`ProviderVariable` binds:
 
-`TwitchVariableMap` defines the `ProviderVariable` bindings used to copy fields out of an
-incoming Twitch EventSub payload and into StreamLink variables. Each `ProviderVariable` binds:
-
-- **Twitch Variable** — the field path read from the Twitch EventSub JSON payload (`providerPath`)
+- **Provider Variable** — the field path read from the provider's raw event payload (`providerPath`)
 - **StreamLink Variable** — the StreamLink variable name the value is written to (`variableName`)
 - **Data Type** — the `VariableDataType` the value is stored as (`STRING`, `INTEGER`, `DECIMAL`, `BOOLEAN`)
 
 If a `ProviderVariable` is constructed without an explicit `VariableDataType`, it defaults to
-**STRING** (see `ProviderVariable(String providerPath, String variableName)`).
+**STRING** (see `ProviderVariable(String providerPath, String variableName)`). See also
+[Variables](Variables) for how these bindings become runtime `Variable` instances (scope
+`PROVIDER`).
+
+`ProviderName` currently defines four constants — `TWITCH`, `STREAM_LABS`, `STREAM_ELEMENTS`,
+`STREAM_LINK` — but only two have a variable-map implementation in the current source:
+[`TWITCH`](#provider-twitch) and [`STREAM_LINK`](#provider-stream_link) (the latter for
+StreamLink's own native events, not a third-party provider). See
+[Other / Unimplemented Providers](#other--unimplemented-providers) below for the remaining two.
+
+---
+
+## Provider: `TWITCH`
+
+Source: `com.jopre.streamlink.provider.variables.TwitchVariableMap`
 
 `twitchVariableMap` (a `Map<EventConfigType, List<ProviderVariable>>`) assembles the final
-variable list for each event type by concatenating the shared lists below (`METADATA_LIST` +
-`SUBSCRIPTION_LIST` + `BASE_EVENT_LIST`) with that event's specific list. Two `EventConfigType`
-values — `STREAM_LINK_USER_LOGIN` and `STREAM_LINK_USER_LOGOUT` — are StreamLink-native events
-(not Twitch EventSub events) and have no entry in `twitchVariableMap`. **Update:** these two
-events are no longer undocumented — they now get their own variable list from
-`StreamLinkCustomEventMap`, described below.
+variable list for each Twitch EventSub event type by concatenating the shared lists below
+(`METADATA_LIST` + `SUBSCRIPTION_LIST` + `BASE_EVENT_LIST`) with that event's specific list.
 
-## Shared Variables
+### Shared Variables
 
 These variables are included for **every** Twitch event type handled by `twitchVariableMap`.
 
-### METADATA_LIST
+#### METADATA_LIST
 
 | Twitch Variable | StreamLink Variable | Data Type |
 |---|---|---|
 | `metadata.message_id` | `metadata.message-id` | STRING |
 | `metadata.subscription_type` | `metadata.subscription-type` | STRING |
 
-### SUBSCRIPTION_LIST
+#### SUBSCRIPTION_LIST
 
 | Twitch Variable | StreamLink Variable | Data Type |
 |---|---|---|
 | `subscription.type` | `subscription.type` | STRING |
 | `subscription.transport.session_id` | `subscription.session-id` | STRING |
 
-### BASE_EVENT_LIST
+#### BASE_EVENT_LIST
 
 | Twitch Variable | StreamLink Variable | Data Type |
 |---|---|---|
@@ -48,13 +59,13 @@ These variables are included for **every** Twitch event type handled by `twitchV
 | `event.user_login` | `event.user-login` | STRING |
 | `event.user_name` | `event.user-name` | STRING |
 
-## Per-Event Variables
+### Per-Event Variables
 
 Each section below lists the event-specific variables from `TwitchVariableMap`. The full
 variable set delivered to a handler for that event is the shared lists above **plus** the
 table shown here.
 
-### Channel Point Redemption — `EventConfigType.CHANNEL_POINT_CLAIM` (`channel_point_claim`)
+#### Channel Point Redemption — `EventConfigType.CHANNEL_POINT_CLAIM` (`channel_point_claim`)
 
 List: `CHANNEL_POINT_CLAIM_LIST`
 
@@ -64,7 +75,7 @@ List: `CHANNEL_POINT_CLAIM_LIST`
 | `event.reward.title` | `pointredeem.reward-title` | STRING |
 | `event.reward.cost` | `pointredeem.message-type` | STRING |
 
-### Channel Follow — `EventConfigType.CHANNEL_FOLLOW` (`channel_follow`)
+#### Channel Follow — `EventConfigType.CHANNEL_FOLLOW` (`channel_follow`)
 
 List: `CHANNEL_FOLLOW_LIST`
 
@@ -72,7 +83,7 @@ List: `CHANNEL_FOLLOW_LIST`
 |---|---|---|
 | `event.reward.id` | `pointredeem.reward-id` | STRING |
 
-### Channel Raid — `EventConfigType.CHANNEL_RAID` (`channel_raid`)
+#### Channel Raid — `EventConfigType.CHANNEL_RAID` (`channel_raid`)
 
 List: `CHANNEL_RAID_LIST`
 
@@ -86,7 +97,7 @@ List: `CHANNEL_RAID_LIST`
 | `event.from_broadcaster_user_name` | `raid.to-user-name` | STRING |
 | `event.viewers` | `raid.viewers` | STRING |
 
-### Channel Subscribe — `EventConfigType.CHANNEL_SUBSCRIBE` (`channel_subscription`)
+#### Channel Subscribe — `EventConfigType.CHANNEL_SUBSCRIBE` (`channel_subscription`)
 
 List: `CHANNEL_SUBSCRIBE_LIST`
 
@@ -98,7 +109,7 @@ List: `CHANNEL_SUBSCRIBE_LIST`
 | `event.user_name` | `subscribe.user_name` | STRING |
 | `event.tier` | `subscribe.tier` | STRING |
 
-### Channel Chat — `EventConfigType.CHANNEL_CHAT` (`channel_chat`)
+#### Channel Chat — `EventConfigType.CHANNEL_CHAT` (`channel_chat`)
 
 List: `CHANNEL_CHAT_LIST`
 
@@ -109,7 +120,7 @@ List: `CHANNEL_CHAT_LIST`
 | `event.message_id` | `event.message-id` | STRING |
 | `event.message.text` | `event.message` | STRING |
 
-### Channel Bits (Cheer) — `EventConfigType.CHANNEL_BITS` (`channel_bits`)
+#### Channel Bits (Cheer) — `EventConfigType.CHANNEL_BITS` (`channel_bits`)
 
 List: `CHANNEL_BITS_LIST`
 
@@ -119,7 +130,7 @@ List: `CHANNEL_BITS_LIST`
 | `event.message` | `event.message` | STRING |
 | `event.bits` | `event.bits` | INTEGER |
 
-### Hype Train Begin — `EventConfigType.CHANNEL_HYPE_START` (`hype_train_start`)
+#### Hype Train Begin — `EventConfigType.CHANNEL_HYPE_START` (`hype_train_start`)
 
 List: `CHANNEL_HYPE_TRAIN_START`
 
@@ -133,7 +144,7 @@ List: `CHANNEL_HYPE_TRAIN_START`
 | `event.started_at` | `event.hype-train-started-at` | STRING |
 | `event.expires_at` | `event.hype-train-expires-at` | STRING |
 
-### Hype Train Progress — `EventConfigType.CHANNEL_HYPE_PROGRESS` (`hype_train_progress`)
+#### Hype Train Progress — `EventConfigType.CHANNEL_HYPE_PROGRESS` (`hype_train_progress`)
 
 List: `CHANNEL_HYPE_TRAIN_PROGRESS`
 
@@ -147,7 +158,7 @@ List: `CHANNEL_HYPE_TRAIN_PROGRESS`
 | `event.started_at` | `event.hype-train-started-at` | STRING |
 | `event.expires_at` | `event.hype-train-expires-at` | STRING |
 
-### Hype Train End — `EventConfigType.CHANNEL_HYPE_END` (`hype_train_end`)
+#### Hype Train End — `EventConfigType.CHANNEL_HYPE_END` (`hype_train_end`)
 
 List: `CHANNEL_HYPE_TRAIN_END`
 
@@ -161,7 +172,7 @@ List: `CHANNEL_HYPE_TRAIN_END`
 | `event.started_at` | `event.hype-train-started-at` | STRING |
 | `event.cooldown_ends_at` | `event.hype-train-cooldown-ends-at` | STRING |
 
-### Channel Subscription Gift — `EventConfigType.CHANNEL_SUBSCRIPTION_GIFT` (`channel_subscription_gift`)
+#### Channel Subscription Gift — `EventConfigType.CHANNEL_SUBSCRIPTION_GIFT` (`channel_subscription_gift`)
 
 List: `CHANNEL_SUBSCRIPTION_GIFT`
 
@@ -172,34 +183,7 @@ List: `CHANNEL_SUBSCRIPTION_GIFT`
 | `event.cumulative_total` | `event.cumulative-total-subscriptions` | STRING |
 | `event.is_anonymous` | `is_anonymous` | STRING |
 
-## StreamLink-Native Event Variables (new)
-
-Source: `com.jopre.streamlink.provider.variables.StreamLinkCustomEventMap`
-
-Unlike `TwitchVariableMap`, this interface supplies the variable list for the two
-StreamLink-native events (`STREAM_LINK_USER_LOGIN` / `STREAM_LINK_USER_LOGOUT`) that are **not**
-Twitch EventSub events and therefore have no entry in `twitchVariableMap`. Its
-`streamLinkVariableMap` (also a `Map<EventConfigType, List<ProviderVariable>>`) is the
-equivalent lookup for those two events — there are no shared lists (no METADATA/SUBSCRIPTION/
-BASE_EVENT prefix) here, just the one list below reused for both events.
-
-### USER_LOGIN_LOGUT_LIST
-
-Used for both `EventConfigType.STREAM_LINK_USER_LOGIN` (`user_login`) and
-`EventConfigType.STREAM_LINK_USER_LOGOUT` (`user_logout`) — both map to the same variable list.
-
-| Twitch/Provider Variable | StreamLink Variable | Data Type |
-|---|---|---|
-| `Stream-link-event-player` | `stream-link-event-player` | STRING |
-| `stream-link-event-event-date` | `stream-link-event-event-date` | STRING |
-
-> Note: `Stream-link-event-player`'s provider path is capitalized inconsistently with
-> `stream-link-event-event-date` right below it — looks like a possible typo worth confirming
-> against the actual native event payload the two events are sourced from (see
-> `com.jopre.streamlink.event.types` / `StreamLinkUserAction`), rather than an intentional
-> naming distinction.
-
-## Event → Variable List Summary
+### `TWITCH` Event → Variable List Summary
 
 | Event (`EventConfigType`) | Config Key | Shared Lists | Event-Specific List |
 |---|---|---|---|
@@ -213,10 +197,12 @@ Used for both `EventConfigType.STREAM_LINK_USER_LOGIN` (`user_login`) and
 | CHANNEL_HYPE_PROGRESS | `hype_train_progress` | METADATA, SUBSCRIPTION, BASE_EVENT | CHANNEL_HYPE_TRAIN_PROGRESS |
 | CHANNEL_HYPE_END | `hype_train_end` | METADATA, SUBSCRIPTION, BASE_EVENT | CHANNEL_HYPE_TRAIN_END |
 | CHANNEL_SUBSCRIPTION_GIFT | `channel_subscription_gift` | METADATA, SUBSCRIPTION, BASE_EVENT | CHANNEL_SUBSCRIPTION_GIFT |
-| STREAM_LINK_USER_LOGIN | `user_login` | — | not present in `twitchVariableMap`; see [`USER_LOGIN_LOGUT_LIST`](#user_login_logut_list) in `StreamLinkCustomEventMap` |
-| STREAM_LINK_USER_LOGOUT | `user_logout` | — | not present in `twitchVariableMap`; see [`USER_LOGIN_LOGUT_LIST`](#user_login_logut_list) in `StreamLinkCustomEventMap` |
 
-## Notes / Known Oddities
+> Note: `STREAM_LINK_USER_LOGIN` and `STREAM_LINK_USER_LOGOUT` are **not** Twitch EventSub events
+> and have no entry in `twitchVariableMap` — see [Provider: `STREAM_LINK`](#provider-stream_link)
+> below for their variable list.
+
+### `TWITCH` Notes / Known Oddities
 
 These are called out as-is from the current source, in case they are unintentional and worth
 a follow-up fix rather than being treated as authoritative behavior:
@@ -231,3 +217,49 @@ a follow-up fix rather than being treated as authoritative behavior:
   `event.from_broadcaster_user_name` (the raiding channel), including the fields written to
   `raid.to-user-id` / `raid.to-user-name`, so those two variables end up holding the raider's
   identity rather than the raided channel's.
+
+---
+
+## Provider: `STREAM_LINK`
+
+Source: `com.jopre.streamlink.provider.variables.StreamLinkCustomEventMap`
+
+Unlike `TWITCH`, this provider isn't a third-party stream service — it's StreamLink's own
+native event source (see [`StreamLinkUserAction`](Event-Configs#streamlinkuseraction) on the
+Event Configs page). Its `streamLinkVariableMap` (also a `Map<EventConfigType,
+List<ProviderVariable>>`) is the variable-list lookup for the two StreamLink-native events —
+there are no shared lists here (no METADATA/SUBSCRIPTION/BASE_EVENT prefix like `TWITCH` has),
+just the one list below reused for both events.
+
+### USER_LOGIN_LOGUT_LIST
+
+Used for both `EventConfigType.STREAM_LINK_USER_LOGIN` (`user_login`) and
+`EventConfigType.STREAM_LINK_USER_LOGOUT` (`user_logout`) — both map to the same variable list.
+
+| Provider Variable | StreamLink Variable | Data Type |
+|---|---|---|
+| `Stream-link-event-player` | `stream-link-event-player` | STRING |
+| `stream-link-event-event-date` | `stream-link-event-event-date` | STRING |
+
+> Note: `Stream-link-event-player`'s provider path is capitalized inconsistently with
+> `stream-link-event-event-date` right below it — looks like a possible typo worth confirming
+> against the actual native event payload the two events are sourced from (see
+> `com.jopre.streamlink.event.types` / `StreamLinkUserAction`), rather than an intentional
+> naming distinction.
+
+### `STREAM_LINK` Event → Variable List Summary
+
+| Event (`EventConfigType`) | Config Key | List |
+|---|---|---|
+| STREAM_LINK_USER_LOGIN | `user_login` | `USER_LOGIN_LOGUT_LIST` |
+| STREAM_LINK_USER_LOGOUT | `user_logout` | `USER_LOGIN_LOGUT_LIST` |
+
+---
+
+## Other / Unimplemented Providers
+
+`ProviderName` also defines `STREAM_LABS` and `STREAM_ELEMENTS`, but neither has a
+`...VariableMap` interface in `com.jopre.streamlink.provider.variables` yet. In
+`ClientSideEventHandler`, the `switch` branch for each of these is currently an empty stub
+(`// Handle Stream Labs Later` / `// Handle Stream Elements Later`) — no events are mapped and no
+variables are bound for either provider today. Nothing to document here until that lands.
