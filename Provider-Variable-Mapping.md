@@ -1,4 +1,4 @@
-# Twitch Variable Mapping
+# Provider Variable Mapping
 
 Variable mapping is a **provider-based** attribute — each stream provider StreamLink knows about
 (`com.jopre.streamlink.provider.ProviderName`) has its own interface in

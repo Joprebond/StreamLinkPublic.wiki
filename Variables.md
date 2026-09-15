@@ -10,7 +10,7 @@ value is ultimately backed by an instance of `com.jopre.streamlink.variable.Vari
 
 This page documents the `variable` package itself. See also:
 
-- [Provider Variable Mapping](Twitch-Variable-Mapping) — how `ProviderVariable` bindings turn a
+- [Provider Variable Mapping](Provider-Variable-Mapping) — how `ProviderVariable` bindings turn a
   provider's raw event payload into `Variable` instances, per provider (`TWITCH`, `STREAM_LINK`).
 - [Action Items](Action-Items) — several items ([`VariableStorageActionItem`](Action-Items#variablestorageactionitem),
   [`VariableMathActionItem`](Action-Items#variablemathactionitem),
@@ -134,7 +134,7 @@ Package: `com.jopre.streamlink.variable` · Used by: [`Variable.scope`](#variabl
 
 | Constant | JSON Value | Observed usage in current source |
 |---|---|---|
-| `PROVIDER` | `provider` | Assigned by `ClientSideEventHandler` to every variable bound from an incoming provider (Twitch) payload via a [`ProviderVariable`](Twitch-Variable-Mapping) — i.e. all the `TwitchVariableMap` fields end up as `PROVIDER`-scoped variables at runtime. |
+| `PROVIDER` | `provider` | Assigned by `ClientSideEventHandler` to every variable bound from an incoming provider (Twitch) payload via a [`ProviderVariable`](Provider-Variable-Mapping) — i.e. all the `TwitchVariableMap` fields end up as `PROVIDER`-scoped variables at runtime. |
 | `ACTION` | `action` | The default scope: `ActionProcessor.createActionVariables()` uses it for Action-declared [`VariableDeclaration`](Action-Items) defaults, and it's also the fallback `VariableStorageActionItem` uses when its own `variableScope` field is omitted, plus the scope given to intermediate/result variables inside `VariableMathActionItemProcessor`. |
 | `EVENT` | `event` | Used specifically for the `event.event-id` variable that `ClientSideEventHandler` attaches to every fired event — not observed elsewhere in the reviewed source. |
 | `GLOBAL` | `global` | Special-cased by `BaseProcessor.createOrUpdateVariable`: a `GLOBAL`-scoped variable is stored in `EventDataStore`'s process-wide `globalVariables` map instead of the per-event variable map, so it outlives any single event/action run. [`VariablePersistenceActionItem`](Action-Items#variablepersistenceactionitem) (`variable-persistence`) can additionally serialize every `GLOBAL` variable to/from `stream-link-variables.json` in the mod's config directory (`StreamLinkConstants.VARIABLE_NAME_FILE`), so this is also the only scope with disk persistence. |
