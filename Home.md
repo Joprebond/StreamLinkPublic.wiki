@@ -1,7 +1,8 @@
 Welcome to the StreamLinkPublic wiki!
 
-[[Twitch Variables|Twitch Variable Mapping]]
-[[Action Items|Action-Items]]
 [[Getting Started|Getting-Started]]
-[[Condirtions|Conditions]]
-[[Event Configs|Event Configs]]
+[[Event Configs|Event-Configs]]
+[[Twitch Variable Mapping|Twitch-Variable-Mapping]]
+[[Conditions|Conditions]]
+[[Action Items|Action-Items]]
+[[Variables|Variables]]
