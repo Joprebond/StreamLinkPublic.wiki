@@ -115,25 +115,6 @@ _TODO: description_
 
 ---
 
-## `DummyActionItem`
-
-_TODO: description_
-
-This item has no fields beyond the [common fields](#common-fields-inherited-from-actionitem). It
-is also used automatically by `ActionItemDeserializer` as a fallback whenever `itemType` is
-missing or doesn't match any known `ActionItemType` value.
-
-**Sample JSON**
-
-```json
-{
-  "itemType": "dummy",
-  "target": "none"
-}
-```
-
----
-
 ## `EffectActionItem`
 
 _TODO: description_
@@ -149,7 +130,7 @@ _TODO: description_
 ```json
 {
   "itemType": "effect-action",
-  "target": "player",
+  "target": "#MINECRAFT.ME#",
   "effectName": "minecraft:speed",
   "amplifier": 1,
   "duration": 200
@@ -171,7 +152,7 @@ _TODO: description_
 ```json
 {
   "itemType": "give-action",
-  "target": "player",
+  "target": "#MINECRAFT.ME#",
   "itemToGive": [
     {
       "itemName": "minecraft:diamond_sword",
@@ -190,24 +171,24 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `monsterName` | `monsterName` | String | _TODO: description_ |
-| `displayName` | `displayName` | String | _TODO: description_ |
-| `monsterEffects` | `monsterEffects` | List of [`EffectActionItem`](#effectactionitem) | _TODO: description_ |
-| `tagList` | `tagList` | List of String | _TODO: description_ |
-| `glowing` | `glowing` | Boolean | _TODO: description_ |
-| `persistent` | `persistent` | Boolean | _TODO: description_ |
-| `equipment` | `equipment` | List of [`Equipment`](#equipment) | _TODO: description_ |
-| `attributeList` | `attributeList` | List of [`Attribute`](#attribute) | _TODO: description_ |
-| `immuneToZombification` | `immuneToZombification` | Boolean | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                                 |
+|---|---|---|-------------------------------------------------------------|
+| `monsterName` | `monsterName` | String | _The ID of the Monster_                                     |
+| `displayName` | `displayName` | String | _The name of the displayed monster_                         |
+| `monsterEffects` | `monsterEffects` | List of [`EffectActionItem`](#effectactionitem) | _What effects to give the mob_                              |
+| `tagList` | `tagList` | List of String | _What Tags to apply to the Mob_                             |
+| `glowing` | `glowing` | Boolean | _Should the mob have a glowing effect_                      |
+| `persistent` | `persistent` | Boolean | _Should the mob despawn in unloaded chunks_                 |
+| `equipment` | `equipment` | List of [`Equipment`](#equipment) | _Any equipment to be spawned with the mob_                  |
+| `attributeList` | `attributeList` | List of [`Attribute`](#attribute) | _What attributes_                                           |
+| `immuneToZombification` | `immuneToZombification` | Boolean | _Can the Mob become a zombie (Piglins, Piglin Brutes, etc)_ |
 
 **Sample JSON**
 
 ```json
 {
   "itemType": "monster-action",
-  "target": "world",
+  "target": "#MINECRAFT.ME#",
   "monsterName": "minecraft:zombie",
   "displayName": "Twitch Raider",
   "monsterEffects": [
@@ -226,7 +207,7 @@ _TODO: description_
     { "itemName": "minecraft:iron_helmet", "slot": "head", "enchantments": [] }
   ],
   "attributeList": [
-    { "attributeKey": "generic.max_health", "attributeValue": 40.0 }
+    { "attributeKey": "generic.max_health", "attributeValue": "40.0" }
   ],
   "immuneToZombification": true
 }
@@ -238,19 +219,19 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `moveX` | `moveX` | Double | _TODO: description_ |
-| `moveY` | `moveY` | Double | _TODO: description_ |
-| `moveZ` | `moveZ` | Double | _TODO: description_ |
-| `relative` | `relative` | Boolean | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                                                                                                      |
+|---|---|---|----------------------------------------------------------------------------------------------------------------------------------|
+| `moveX` | `moveX` | Double | _Blocks in the X direction_                                                                                                      |
+| `moveY` | `moveY` | Double | _Blocks in the Y direction_                                                                                                      |
+| `moveZ` | `moveZ` | Double | _Blocks in the Z direction_                                                                                                      |
+| `relative` | `relative` | Boolean | _If true it will move the target to the exact coordinates, if false it will send them that many blocks in the X, Y, Z direction_ |
 
 **Sample JSON**
 
 ```json
 {
   "itemType": "move-player",
-  "target": "player",
+  "target": "#MINECRAFT.ME#",
   "moveX": 10.5,
   "moveY": 64.0,
   "moveZ": -3.0,
@@ -276,7 +257,7 @@ _TODO: description_
 ```json
 {
   "itemType": "play-sound",
-  "target": "player",
+  "target": "#MINECRAFT.ME#",
   "soundName": "minecraft:entity.player.levelup",
   "soundSource": "MASTER",
   "volume": 1.0,
@@ -290,10 +271,10 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `sleepTime` | `sleepTime` | Integer | _TODO: description_ |
-| `timeUnit` | `timeUnit` | [`TimeUnits`](action-item-enums.md#timeunits) | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                    |
+|---|---|---|--------------------------------|
+| `sleepTime` | `sleepTime` | Integer | _How long to sleep_            |
+| `timeUnit` | `timeUnit` | [`TimeUnits`](action-item-enums.md#timeunits) | _The Unit of time to sleep in_ |
 
 **Sample JSON**
 
@@ -312,19 +293,19 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `title` | `title` | String | _TODO: description_ |
-| `message` | `message` | String | _TODO: description_ |
+| Field | JSON Key | Data Type | Description              |
+|---|---|---|--------------------------|
+| `title` | `title` | String | _The Title of the toast_ |
+| `message` | `message` | String | _The text of the toast_  |
 
 **Sample JSON**
 
 ```json
 {
   "itemType": "toast-action",
-  "target": "player",
+  "target": "#MINECRAFT.ME#",
   "title": "New Follower!",
-  "message": "{{event.user-name}} just followed the channel!"
+  "message": "#event.user-name# just followed the channel!"
 }
 ```
 
@@ -334,23 +315,19 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `inputVariableName` | `inputVariableName` | String | _TODO: description_ |
-| `outputVarName` | `outputVarName` | String | _TODO: description_ |
-| `inputOperand` | `inputOperand` | String | _TODO: description_ |
-| `operation` | `operation` | [`VariableMathOperation`](action-item-enums.md#variablemathoperation) | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                                                     |
+|---|---|---|---------------------------------------------------------------------------------|
+| `inputVariableName` | `inputVariableName` | String | _The variable containing the input_                                             |
+| `outputVarName` | `outputVarName` | String | _Variable to store the output in_                                               |
+| `inputOperand` | `inputOperand` | String | _The variable Name or value to perform the math opertion to the input variable_ |
+| `operation` | `operation` | [`VariableMathOperation`](action-item-enums.md#variablemathoperation) | _The Type or arithmatic operation_                                              |
 
-> **Updated:** the `outputType` field (`VariableDataType`) documented here previously has been
-> removed from `VariableMathActionItem` in the current source — it no longer has a field by that
-> name. The sample JSON below has been updated to match.
 
 **Sample JSON**
 
 ```json
 {
   "itemType": "variable-math",
-  "target": "none",
   "inputVariableName": "stream.follower-count",
   "outputVarName": "stream.follower-count",
   "inputOperand": "1",
@@ -364,16 +341,15 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `saveVariables` | `saveVariables` | Boolean | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                  |
+|---|---|---|----------------------------------------------|
+| `saveVariables` | `saveVariables` | Boolean | _true to save variables, false to load them_ |
 
 **Sample JSON**
 
 ```json
 {
   "itemType": "variable-persistence",
-  "target": "none",
   "saveVariables": true
 }
 ```
@@ -384,13 +360,12 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `varName` | `varName` | String | _TODO: description_ |
-| `varValue` | `varValue` | String | _TODO: description_ |
-| `variableScope` | `variableScope` | [`VariableScope`](action-item-enums.md#variablescope) | _TODO: description_ |
-| `dataType` | `dataType` | [`VariableDataType`](action-item-enums.md#variabledatatype) | _TODO: description_ |
-| `deleteValue` | `deleteValue` | Boolean | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                      |
+|---|---|---|----------------------------------|
+| `varName` | `varName` | String | _The variable to delcare_        |
+| `varValue` | `varValue` | String | _The initial Value to set it to_ |
+| `variableScope` | `variableScope` | [`VariableScope`](action-item-enums.md#variablescope) | _The Variable scope_             |
+| `dataType` | `dataType` | [`VariableDataType`](action-item-enums.md#variabledatatype) | _The data type of the variable_  |
 
 **Sample JSON**
 
@@ -399,10 +374,9 @@ _TODO: description_
   "itemType": "variable-storage",
   "target": "none",
   "varName": "stream.last-raider",
-  "varValue": "{{event.user-name}}",
+  "varValue": "#event.user-name#",
   "variableScope": "global",
-  "dataType": "string",
-  "deleteValue": false
+  "dataType": "string"
 }
 ```
 
@@ -412,19 +386,18 @@ _TODO: description_
 
 _TODO: description_ — new since the last wiki pass; not yet present in the deployed docs.
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `variableName` | `variableName` | String | _TODO: description_ |
-| `variableValue` | `variableValue` | String | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                        |
+|---|---|---|------------------------------------|
+| `variableName` | `variableName` | String | _The variable name to set_         |
+| `variableValue` | `variableValue` | String | _The value to set the variable to_ |
 
 **Sample JSON**
 
 ```json
 {
   "itemType": "variable-value",
-  "target": "none",
   "variableName": "stream.last-raider",
-  "variableValue": "{{event.user-name}}"
+  "variableValue": "#event.user-name#"
 }
 ```
 
