@@ -39,10 +39,10 @@ table below. If `itemType` is missing or doesn't match a known value, it falls b
 Every Action Item below inherits these two fields from the abstract `ActionItem` base class, in
 addition to whatever fields are listed in its own section.
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `itemType` | `itemType` | [`ActionItemType`](action-item-enums.md#actionitemtype) | _TODO: description_ |
-| `target` | `target` | String | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                                                                            |
+|---|---|---|--------------------------------------------------------------------------------------------------------|
+| `itemType` | `itemType` | [`ActionItemType`](action-item-enums.md#actionitemtype) | What Type of action are we performing                                                                  |
+| `target` | `target` | String | What player are you targetting with the action. Can use the variable #MINECRAFT.ME# to target yourself |
 
 ## Supporting Types
 
@@ -53,25 +53,25 @@ sample JSON for [`GiveActionItem`](#giveactionitem) and [`MonsterActionItem`](#m
 
 ### `Equipment`
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `itemName` | `itemName` | String | _TODO: description_ |
-| `slot` | `slot` | [`EquipmentSlot`](action-item-enums.md#equipmentslot) | _TODO: description_ |
-| `enchantments` | `enchantments` | List of `Enchantment` | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                             |
+|---|---|---|---------------------------------------------------------|
+| `itemName` | `itemName` | String | What is the ID of the item to give                      |
+| `slot` | `slot` | [`EquipmentSlot`](action-item-enums.md#equipmentslot) | IF the equipment is to be put in a slot what slot is it |
+| `enchantments` | `enchantments` | List of `Enchantment` | If enchanting the item. This is the list of enchants    |
 
 ### `Enchantment`
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `enchantName` | `enchantName` | String | _TODO: description_ |
-| `enchantLevel` | `enchantLevel` | Integer | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                        |
+|---|---|---|------------------------------------|
+| `enchantName` | `enchantName` | String | what is the ID of the enchantment_ |
+| `enchantLevel` | `enchantLevel` | Integer | WHat level are we enchanting at    |
 
 ### `Attribute`
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `attributeKey` | `attributeKey` | String | _TODO: description_ |
-| `attributeValue` | `attributeValue` | Double | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                                                                                          |
+|---|---|---|----------------------------------------------------------------------------------------------------------------------|
+| `attributeKey` | `attributeKey` | String | What is the ID of the attribute. Check the minecraft documentation for the correct values for your minecraft version |
+| `attributeValue` | `attributeValue` | Double | What value are we setting for the attribute                                                                          |
 
 ---
 
@@ -79,9 +79,9 @@ sample JSON for [`GiveActionItem`](#giveactionitem) and [`MonsterActionItem`](#m
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `chatMessage` | `chatMessage` | String | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                              |
+|---|---|---|----------------------------------------------------------|
+| `chatMessage` | `chatMessage` | String | What is the chat message for to send to the local player |
 
 **Sample JSON**
 
@@ -89,7 +89,7 @@ _TODO: description_
 {
   "itemType": "chat-action",
   "target": "streamer",
-  "chatMessage": "Thanks for the raid, {{event.user-name}}!"
+  "chatMessage": "Thanks for the raid, #event.user-name#!"
 }
 ```
 
@@ -99,9 +99,9 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `commandName` | `commandName` | String | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                               |
+|---|---|---|-------------------------------------------|
+| `commandName` | `commandName` | String | What is the minecraft command to execuate |
 
 **Sample JSON**
 
@@ -138,11 +138,11 @@ missing or doesn't match any known `ActionItemType` value.
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `effectName` | `effectName` | String | _TODO: description_ |
-| `amplifier` | `amplifier` | Integer | _TODO: description_ |
-| `duration` | `duration` | Integer | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                                     |
+|---|---|---|-----------------------------------------------------------------|
+| `effectName` | `effectName` | String | What is the ID of the effect to give to the target              |
+| `amplifier` | `amplifier` | Integer | The amplifier for the effect 0 = Level 1, 1 = level 2 and so on |
+| `duration` | `duration` | Integer | The duration of the effect.                                     |
 
 **Sample JSON**
 
@@ -162,9 +162,9 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `itemToGive` | `itemToGive` | List of [`Equipment`](#equipment) | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                          |
+|---|---|---|--------------------------------------|
+| `itemToGive` | `itemToGive` | List of [`Equipment`](#equipment) | Give One or more items to the target |
 
 **Sample JSON**
 
@@ -426,4 +426,18 @@ _TODO: description_ — new since the last wiki pass; not yet present in the dep
   "variableName": "stream.last-raider",
   "variableValue": "{{event.user-name}}"
 }
+```
+
+---
+
+## `BossBarActionItem`
+_Description_ — This action Item will display and update a boss bar
+
+
+| Field | JSON Key | Data Type | Description                                                                     |
+|---|---|---|---------------------------------------------------------------------------------|
+| `bossBarName` | `bossBarName` | String | _The Uniqueue Minecraft ID of the bossbar_                                      |
+| `bossBarDesc` | `bossBarDesc` | String | _The Title of the boss bar on screen_                                           |
+| `curAmountVarName` | `curAmountVarName` | String | _The Variable Name which contains the current progress amount for the boss bar_ |
+| `totAmountVarName` | `totAmountVarName` | String | _The Variable Name which contains the amount to complete the boss bar_ |
 ```

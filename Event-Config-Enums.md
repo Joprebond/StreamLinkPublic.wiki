@@ -23,14 +23,4 @@ Event Config — see [Event Configs → Common Fields](event-configs.md#common-f
 | `CHANNEL_HYPE_PROGRESS` | `hype_train_progress` | [`ChannelHypeTrainProgressConfig`](event-configs.md#channelhypetrainprogressconfig) | _TODO: description_ |
 | `CHANNEL_SUBSCRIPTION_GIFT` | `channel_subscription_gift` | [`ChannelGiftSubConfig`](event-configs.md#channelgiftsubconfig) | _TODO: description_ |
 | `STREAM_LINK_USER_LOGIN` | `user_login` | [`StreamLinkUserAction`](event-configs.md#streamlinkuseraction) | _TODO: description_ |
-| `STREAM_LINK_USER_LOGOUT` | `user_logout` | _none — see note below_ | _TODO: description_ |
 
-> Note: `EventConfigDeserializer`'s `switch` has no `case STREAM_LINK_USER_LOGOUT:`. An incoming
-> config with `"event": "user_logout"` parses to a valid `EventConfigType` but falls through to
-> `default:`, leaving the target class `null` and causing `context.deserialize(jsonObj, null)` to
-> fail. This looks like a gap rather than intentional behavior — worth a follow-up fix.
->
-> Also note: an `event` value that doesn't match *any* `EventConfigType` constant is handled
-> differently — `EventConfigDeserializer` explicitly throws an
-> `IllegalArgumentException("The Following event type \"%s\" is invalid")` in that case, rather
-> than falling through silently.

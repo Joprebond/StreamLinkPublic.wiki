@@ -15,21 +15,15 @@ defines `alternate` values, meaning more than one JSON string deserializes to th
 Package: `com.jopre.streamlink.action.condition` · Discriminator field: `type` (present on every
 Condition — see [Conditions → Common Fields](conditions.md#common-fields-inherited-from-condition))
 
-| Constant | JSON Value | Condition Class | Description |
-|---|---|---|---|
-| `STRING_COMPARE` | `string-compare` | `StringCompareCondition` | _TODO: description_ |
-| `INTEGER_NUMERIC_CONDITION` | `integer-numeric-condition` | `IntegerNumericCondition` | _TODO: description_ |
-| `DECIMAL_NUMERIC_CONDITION` | `decimal-numeric-condition` | `DecimalNumericCondition` | _TODO: description_ |
-| `CHAT_USER_NAME` | `chat-user-name` | `UserNameCondition` | _TODO: description_ |
-| `USER_SUBSCRIBE` | `user-subscribe` | `UserSubscribeCondition` | _TODO: description_ |
-| `BOOLEAN_CONDITION` | `boolean-condition` | `BooleanCompareCondition` | _TODO: description_ |
-| `VARIABLE_EXISTS` | `variable-exists` | `VariableExistsCondition` | _TODO: description_ |
-
-> Note: unlike `ActionItemDeserializer` (see [Action Items](action-items.md)), `ConditionItemDeserializer`
-> has **no fallback/dummy case**. If `type` is missing or doesn't match one of the values above,
-> `ConditionType.getConditionType(...)` returns `null` and the deserializer's `switch` on that
-> `null` value throws a `NullPointerException` rather than degrading gracefully. Worth confirming
-> whether that's intentional.
+| Constant | JSON Value | Condition Class | Description                                                                                    |
+|---|---|---|------------------------------------------------------------------------------------------------|
+| `STRING_COMPARE` | `string-compare` | `StringCompareCondition` | Compare Two string values                                                                      |
+| `INTEGER_NUMERIC_CONDITION` | `integer-numeric-condition` | `IntegerNumericCondition` | For Decimal Variable Types only. Check to see if the value is a specific number or in a range |
+| `DECIMAL_NUMERIC_CONDITION` | `decimal-numeric-condition` | `DecimalNumericCondition` | For Decimal Variable Types only. Check to see if the value is a specific number or in a range_ |
+| `CHAT_USER_NAME` | `chat-user-name` | `UserNameCondition` | Check for a specific user name in the stream which triggered an event                          |
+| `USER_SUBSCRIBE` | `user-subscribe` | `UserSubscribeCondition` | _Check to see if  a user is subscribed to the streamer_                                        |
+| `BOOLEAN_CONDITION` | `boolean-condition` | `BooleanCompareCondition` | _For Boolean Types Only. Evaluate if a variable is true or false_                              |
+| `VARIABLE_EXISTS` | `variable-exists` | `VariableExistsCondition` | This condition will allow you to check to see if a variable is defined or not_                 |
 
 ---
 
@@ -37,12 +31,12 @@ Condition — see [Conditions → Common Fields](conditions.md#common-fields-inh
 
 Package: `com.jopre.streamlink.action.condition` · Used by: [`StringCompareCondition`](conditions.md#stringcomparecondition) (`condMethod` field)
 
-| Constant | Primary JSON Value | Alternate JSON Value(s) | Description |
-|---|---|---|---|
-| `GREATER` | `greater` | `gt` | _TODO: description_ |
-| `GREATER_OR_EQUAL` | `greater-equal` | `ge` | _TODO: description_ |
-| `EQUAL` | `equal` | `eq` | _TODO: description_ |
-| `LESS_OR_EQUAL` | `less-equal` | `le` | _TODO: description_ |
-| `LESS` | `less` | `lt` | _TODO: description_ |
-| `EMPTY` | `empty` | — | _TODO: description_ |
-| `NOT_EMPTY` | `not-empty` | — | _TODO: description_ |
+| Constant | Primary JSON Value | Alternate JSON Value(s) | Description                                   |
+|---|---|---|-----------------------------------------------|
+| `GREATER` | `greater` | `gt` | Is one value greater than the other           |
+| `GREATER_OR_EQUAL` | `greater-equal` | `ge` | Is the value greater than or equal to another |
+| `EQUAL` | `equal` | `eq` | Are two values equal to another               |
+| `LESS_OR_EQUAL` | `less-equal` | `le` | Is one value less than or equal to another    |
+| `LESS` | `less` | `lt` | Is one value less than the other              |
+| `EMPTY` | `empty` | — | _TODO: description_                           |
+| `NOT_EMPTY` | `not-empty` | — | _TODO: description_                           |

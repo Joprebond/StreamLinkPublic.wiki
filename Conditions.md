@@ -36,10 +36,10 @@ table below.
 Every Condition below inherits these two fields from the `Condition` base class, in addition to
 whatever fields are listed in its own section.
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `type` | `type` | [`ConditionType`](condition-enums#conditiontype) | _TODO: description_ |
-| `variableName` | `variableName` | String | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                           |
+|---|---|---|---------------------------------------|
+| `type` | `type` | [`ConditionType`](condition-enums#conditiontype) | What type of condition is this object |
+| `variableName` | `variableName` | String | The Name of the variable to compare   |
 
 ## Supporting Type — `ConditionList`
 
@@ -47,10 +47,10 @@ Not itself a Condition, but the grouping type used wherever a set of Conditions 
 Action (e.g. `Action.conditionList`). Lives in the same package,
 `com.jopre.streamlink.action.condition`.
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `conditions` | `conditions` | List of [`Condition`](#how-a-condition-is-deserialized) | _TODO: description_ |
-| `orConditions` | `orConditions` | Boolean | _TODO: description_ (selects OR evaluation across `conditions` when `true`; AND when `false`/omitted) |
+| Field | JSON Key | Data Type | Description                                                                                                |
+|---|---|---|------------------------------------------------------------------------------------------------------------|
+| `conditions` | `conditions` | List of [`Condition`](#how-a-condition-is-deserialized) | The list of conditions to evaluate                                                                         |
+| `orConditions` | `orConditions` | Boolean | If true, at least one condition has to evaulate as true, If False, all conditions have to evaulate to true |
 
 **Sample JSON**
 
@@ -78,10 +78,10 @@ Action (e.g. `Action.conditionList`). Lives in the same package,
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `variableValue` | `variableValue` | String | _TODO: description_ |
-| `condMethod` | `condMethod` | [`ConditionCompareMethod`](condition-enums#conditioncomparemethod) | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                                                     |
+|---|---|---|---------------------------------------------------------------------------------|
+| `variableValue` | `variableValue` | String | The Value or the Variable (in markup notation) to compare to the variable value |
+| `condMethod` | `condMethod` | [`ConditionCompareMethod`](condition-enums#conditioncomparemethod) | The Type of string comparision        |
 
 **Sample JSON**
 
@@ -100,16 +100,17 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `minVal` | `minVal` | Integer | _TODO: description_ |
-| `maxVal` | `maxVal` | Integer | _TODO: description_ |
-| `useRange` | `useRange` | Boolean | _TODO: description_ (defaults to `false` when omitted) |
-| `equalVal` | `equalVal` | Integer | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                                |
+|---|---|---|------------------------------------------------------------|
+| `minVal` | `minVal` | Integer | The minimum value for a integer.                           |
+| `maxVal` | `maxVal` | Integer | The maximum value for an integer                           |
+| `useRange` | `useRange` | Boolean | If true. do a range compare. If False, checks for equality |
+| `equalVal` | `equalVal` | Integer | If useRange is false then what exact value to look for     |
 
-> Based on the class comment on the sibling `DecimalNumericCondition` class: when `useRange` is
-> `true`, `minVal`/`maxVal` are used to evaluate a range; when `false`, `equalVal` is used
-> instead for a direct equality check.
+> If useRange is true then it will use minVal and maxVal for the compare. You can leave 
+> Min or max value out if needed for example, if i wanted to do at least 100 bits min val would be 100 and
+> max val will be null
+
 
 **Sample JSON — range check**
 
@@ -140,17 +141,16 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `minVal` | `minVal` | Double | _TODO: description_ |
-| `maxVal` | `maxVal` | Double | _TODO: description_ |
-| `useRange` | `useRange` | Boolean | _TODO: description_ (defaults to `false` when omitted) |
-| `equalVal` | `equalVal` | Double | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                            |
+|---|---|---|--------------------------------------------------------|
+| `minVal` | `minVal` | Double | The minimum value for a decimal value.                 |
+| `maxVal` | `maxVal` | Double | The maximum value for an decimal value                                      |
+| `useRange` | `useRange` | Boolean | If true. do a range compare. If False, checks for equality |
+| `equalVal` | `equalVal` | Double | If useRange is false then what exact value to look for                                     |
 
-> Same `useRange` behavior as [`IntegerNumericCondition`](#integernumericcondition) above, just
-> with `Double` values. Note the in-source comment on this class currently references
-> `"type": "INTEGER_NUMERIC_CONDITION"`, which looks like a copy/paste leftover from
-> `IntegerNumericCondition` — the real value for this class is `decimal-numeric-condition`.
+> If useRange is true then it will use minVal and maxVal for the compare. You can leave
+> Min or max value out if needed for example, if i wanted to do at least 100 bits min val would be 100 and
+> max val will be null
 
 **Sample JSON — range check**
 
@@ -181,9 +181,9 @@ _TODO: description_
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `userName` | `userName` | String | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                        |
+|---|---|---|------------------------------------|
+| `userName` | `userName` | String | What user name are you looking for |
 
 **Sample JSON**
 
@@ -218,9 +218,9 @@ This condition adds no fields beyond the [common fields](#common-fields-inherite
 
 _TODO: description_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `booleanVal` | `booleanVal` | Boolean | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                   |
+|---|---|---|-----------------------------------------------|
+| `booleanVal` | `booleanVal` | Boolean | what value true or false are you comparing to |
 
 **Sample JSON**
 
@@ -238,9 +238,9 @@ _TODO: description_
 
 _TODO: description_ — new since the last wiki pass; not yet present in the deployed docs.
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `checkDoesNotExist` | `checkDoesNotExist` | Boolean | _TODO: description_ (inverts the check to pass when the variable does *not* exist, based on the field name) |
+| Field | JSON Key | Data Type | Description                                                                                                                                            |
+|---|---|---|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `checkDoesNotExist` | `checkDoesNotExist` | Boolean | if checkDoesNotExist is true, then check to see if the variable does not exist. if checkDoesNotExist is false then checks to see if a variable exists. |
 
 **Sample JSON**
 
