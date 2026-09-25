@@ -251,3 +251,23 @@ _TODO: description_ — new since the last wiki pass; not yet present in the dep
   "checkDoesNotExist": false
 }
 ```
+
+## `VariableCompareCondition`
+
+_TODO: description_ — Performs different types of variable compares.
+
+| Field | JSON Key | Data Type | Description                                                                                                                                            |
+|---|---|---|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `compareMethod` | `compareMethod` | [`ConditionCompareMethod`](condition-enums#ConditionCompareMethod) | if checkDoesNotExist is true, then check to see if the variable does not exist. if checkDoesNotExist is false then checks to see if a variable exists. |
+| `operand` | `operand` | String | if checkDoesNotExist is true, then check to see if the variable does not exist. if checkDoesNotExist is false then checks to see if a variable exists. |
+
+**Sample JSON**
+
+```json
+{
+  "compareMethod": "greater-equal",
+  "operand": "#stream-link-xp-goal#",
+  "variableName": "stream-link-current-xp",
+  "type": "variable-compare"
+}
+```

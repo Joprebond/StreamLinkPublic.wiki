@@ -440,4 +440,15 @@ _Description_ — This action Item will display and update a boss bar
 | `bossBarDesc` | `bossBarDesc` | String | _The Title of the boss bar on screen_                                           |
 | `curAmountVarName` | `curAmountVarName` | String | _The Variable Name which contains the current progress amount for the boss bar_ |
 | `totAmountVarName` | `totAmountVarName` | String | _The Variable Name which contains the amount to complete the boss bar_ |
+
+```json
+{
+  "bossBarName": "stream-link-bar",
+  "bossBarDesc": "Current Level #stream-link-level# (#stream-link-current-xp#/#stream-link-xp-goal#)",
+  "curAmountVarName": "stream-link-current-xp",
+  "totAmountVarName": "stream-link-xp-goal",
+  "itemType": "boss-bar",
+  "target": "#MINECRAFT.ME#"
+}
+```
 ```
