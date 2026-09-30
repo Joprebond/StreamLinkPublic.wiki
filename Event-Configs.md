@@ -46,16 +46,16 @@ table below.
 Every Event Config below inherits these two fields from the `BaseEventConfig` base class, in
 addition to whatever fields are listed in its own section.
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `event` | `event` | [`EventConfigType`](event-config-enums#eventconfigtype) | _TODO: description_ |
-| `actions` | `actions` | List of String | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                                      |
+|---|---|---|--------------------------------------------------|
+| `event` | `event` | [`EventConfigType`](event-config-enums#eventconfigtype) | _The Type of Event that occurred_                |
+| `actions` | `actions` | List of String | _What actions to perform when this event occurs_ |
 
 ---
 
 ## `ChannelBitsConfig`
 
-_TODO: description_
+_This Configuration Element is to define what actions to occur when bits are sent in the broad caster's channel_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 
@@ -72,7 +72,7 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 
 ## `ChannelChatConfig`
 
-_TODO: description_
+_This Configuration element is to define what happens when a chat message comes in the broad caster's channel_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 
@@ -89,7 +89,7 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 
 ## `ChannelFollowEventConfig`
 
-_TODO: description_
+_This configuration element is to define what happens when a follow event occurs_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 
@@ -106,7 +106,7 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 
 ## `ChannelGiftSubConfig`
 
-_TODO: description_
+_This Element is to define what happens when a gift subscription event occurs_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 
@@ -123,7 +123,7 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 
 ## `ChannelHypeTrainBeginConfig`
 
-_TODO: description_
+_This configuration element defines what actions occur when a hype train begins_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 
@@ -140,7 +140,7 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 
 ## `ChannelHypeTrainEndConfig`
 
-_TODO: description_
+_This configuration element defines what actions occur when a hype train ends_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 
@@ -157,7 +157,7 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 
 ## `ChannelHypeTrainProgressConfig`
 
-_TODO: description_
+_This configuration element defines what actions occur when the completion percentage goes up in a hype train level_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 
@@ -174,11 +174,11 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 
 ## `ChannelPointRedeemConfig`
 
-_TODO: description_
+_This Configuraton Element defines what occurs when a channel point reward is triggered_
 
-| Field | JSON Key | Data Type | Description |
-|---|---|---|---|
-| `rewardIdent` | `rewardIdent` | String | _TODO: description_ |
+| Field | JSON Key | Data Type | Description                              |
+|---|---|---|------------------------------------------|
+| `rewardIdent` | `rewardIdent` | String | _The ID of the custom reward to bind to_ |
 
 **Sample JSON**
 
@@ -194,15 +194,10 @@ _TODO: description_
 
 ## `ChannelRaidConfig`
 
-_TODO: description_
+_This configuration Element contains configuration information for when a raid occurs_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 
-> Note: this class also self-registers as `EventConfigType.CHANNEL_RAID`, but
-> `EventConfigDeserializer`'s `channel_raid` case maps to
-> [`ChannelRaidEventConfig`](#channelraideventconfig) instead. `ChannelRaidConfig` doesn't appear
-> to be reachable through deserialization — it looks like dead code or a leftover from before
-> `ChannelRaidEventConfig` was introduced. Worth confirming whether it can be removed.
 
 **Sample JSON**
 
@@ -217,11 +212,8 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 
 ## `ChannelRaidEventConfig`
 
-_TODO: description_
+_This Configuration Element defines what actions to execute when a raid occurs_
 
-This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
-This is the class `EventConfigDeserializer` actually instantiates for `"event": "channel_raid"`
-(see the note on [`ChannelRaidConfig`](#channelraidconfig) above).
 
 **Sample JSON**
 
@@ -236,7 +228,7 @@ This is the class `EventConfigDeserializer` actually instantiates for `"event": 
 
 ## `ChannelSubscribeEventConfig`
 
-_TODO: description_
+_This configuration Element will define what happens when a user subscribes to the channel_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 
@@ -253,7 +245,7 @@ This config adds no fields beyond the [common fields](#common-fields-inherited-f
 
 ## `StreamLinkUserAction`
 
-_TODO: description_
+_This Configuration Element defines what happens when the user logs in_
 
 This config adds no fields beyond the [common fields](#common-fields-inherited-from-baseeventconfig).
 Unlike the other classes on this page, this one models a StreamLink-native event
