@@ -1,4 +1,4 @@
-Welcome to the StreamLinkPublic wiki!
+Welcome to the StreamLink wiki!
 
 [[Getting Started|Getting-Started]]
 
