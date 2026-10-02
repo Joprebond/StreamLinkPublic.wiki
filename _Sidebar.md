@@ -21,11 +21,15 @@
     match the .md filename (minus extension) exactly.
   - Add "open" to start a section expanded: <details open>
   - Nest another <details> block inside one for sub-sections.
+  - A line containing only "---" renders as a horizontal divider; use it
+    between top-level sections to visually separate them.
 -->
 
 [[Home]]
 
 [[Getting Started|Getting-Started]]
+
+---
 
 <details open>
 <summary>Major Topics</summary>
@@ -37,17 +41,41 @@
 
 </details>
 
+---
+
 <details>
 <summary>Providers</summary>
 
 - [[Provider Variable Mapping|Provider-Variable-Mapping]]
-- [[Twitch|Provider-Twitch]]
 - [[Stream Link|Provider-Stream-Link]]
+
+<details>
+<summary>Twitch</summary>
+
+- [[Twitch|Provider-Twitch]]
 
 </details>
 
 <details>
-<summary>Type / Enum Reference</summary>
+<summary>Stream Labs</summary>
+
+- [[Stream Labs|Provider-StreamLabs]]
+
+</details>
+
+<details>
+<summary>Stream Elements</summary>
+
+- [[Stream Elements|Provider-StreamElements]]
+
+</details>
+
+</details>
+
+---
+
+<details>
+<summary>Reference</summary>
 
 - [[Event Config Enums|Event-Config-Enums]]
 - [[Condition Enums|Condition-Enums]]
